@@ -25,6 +25,11 @@ STEAM_SEARCH_URL = (
     "https://store.steampowered.com/search/results/?query&start=0&count=100"
     f"&specials=1&maxprice=free&infinite=1&cc={COUNTRY.lower()}&l=english"
 )
+# Cheapest discounted games first: 100%-off games land at the top.
+STEAM_SEARCH_CHEAP_URL = (
+    "https://store.steampowered.com/search/results/?query&start=0&count=100"
+    f"&specials=1&sort_by=Price_ASC&infinite=1&cc={COUNTRY.lower()}&l=english"
+)
 
 IMAGE_PREFERENCE = ["OfferImageWide", "DieselStoreFrontWide", "Thumbnail", "OfferImageTall"]
 
@@ -217,10 +222,20 @@ def main():
     steam, steam_ok = {}, False
     for name, url, parser in (
         ("search", STEAM_SEARCH_URL, parse_steam_search),
+        ("search-cheap", STEAM_SEARCH_CHEAP_URL, parse_steam_search),
         ("featured", STEAM_URL, parse_steam),
     ):
         try:
-            found = parser(fetch_json(url))
+            raw = fetch_json(url)
+            if "results_html" in raw:
+                html = raw.get("results_html") or ""
+                pcts = re.findall(r'discount_pct">\s*(-?\d+)%', html)
+                print(
+                    f"  [debug {name}] total_count={raw.get('total_count')} "
+                    f"html_len={len(html)} rows={html.count('data-ds-appid=')} "
+                    f"first_discounts={pcts[:6]}"
+                )
+            found = parser(raw)
             print(f"Steam {name}: {len(found)} free game(s)")
             steam_ok = True
             for g in found:

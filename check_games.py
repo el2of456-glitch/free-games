@@ -128,17 +128,22 @@ def parse_steam(data):
     return found
 
 
-def parse_steam_search(data):
-    """Games on sale at 100% off, from Steam's search endpoint (results_html)."""
+def parse_steam_search(data, require_discount=True):
+    """Games on sale at 100% off, from Steam's search endpoint (results_html).
+
+    With require_discount=False every row is accepted: use it for the search that
+    is already filtered to "on sale" + "free price" (Steam's free-to-keep promos
+    don't always print a -100% label)."""
     html = data.get("results_html") or ""
     found = []
     for row in re.split(r"(?=<a [^>]*data-ds-appid=)", html):
         m_id = re.search(r'data-ds-appid="(\d+)"', row)
         if not m_id:
             continue
-        m_pct = re.search(r'discount_pct">\s*-?(\d+)%', row)
-        if not m_pct or int(m_pct.group(1)) != 100:
-            continue
+        if require_discount:
+            m_pct = re.search(r'discount_pct">\s*-?(\d+)%', row)
+            if not m_pct or int(m_pct.group(1)) != 100:
+                continue
         m_name = re.search(r'<span class="title">(.*?)</span>', row, re.S)
         if not m_name:
             continue
@@ -221,7 +226,7 @@ def main():
 
     steam, steam_ok = {}, False
     for name, url, parser in (
-        ("search", STEAM_SEARCH_URL, parse_steam_search),
+        ("search", STEAM_SEARCH_URL, lambda d: parse_steam_search(d, require_discount=False)),
         ("search-cheap", STEAM_SEARCH_CHEAP_URL, parse_steam_search),
         ("featured", STEAM_URL, parse_steam),
     ):
@@ -236,7 +241,7 @@ def main():
                     f"first_discounts={pcts[:6]}"
                 )
             found = parser(raw)
-            print(f"Steam {name}: {len(found)} free game(s)")
+            print(f"Steam {name}: {len(found)} free game(s) {[g['title'] for g in found][:10]}")
             steam_ok = True
             for g in found:
                 app_id = g["url"].rstrip("/").split("/")[-1]

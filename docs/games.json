@@ -1,4 +1,23 @@
 {
- "updated": null,
- "games": []
+ "updated": "2026-12-11T03:33:53.534431+00:00",
+ "games": [
+  {
+   "store": "epic",
+   "status": "live",
+   "title": "Skull and Bones Deluxe Edition",
+   "image": "https://cdn1.epicgames.com/offer/0c05e0889c3e42a4be1d81077d6e653a/EGST_Edition_Thumbnail_1920X1080_1920x1080-2d37d0c820514baa97ee137291b9b4c9",
+   "start": "2026-12-10T16:00:00.000Z",
+   "end": "2026-12-17T16:00:00.000Z",
+   "url": "https://store.epicgames.com/en-US/p/skull-and-bones--deluxe-edition"
+  },
+  {
+   "store": "epic",
+   "status": "upcoming",
+   "title": "Mystery Game 2 - Holiday Sale 2026",
+   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "start": "2026-12-17T16:00:00.000Z",
+   "end": "2026-12-18T16:00:00.000Z",
+   "url": "https://store.epicgames.com/en-US/free-games"
+  }
+ ]
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T10:32:45.476632+00:00",
+ "updated": "2026-12-11T13:13:39.582604+00:00",
  "games": [
   {
    "store": "steam",
@@ -13,11 +13,29 @@
   {
    "store": "steam",
    "status": "live",
+   "title": "Dying Light: The Beast - Action Hero Essentials",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4355450/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/4355450"
+  },
+  {
+   "store": "steam",
+   "status": "live",
    "title": "World of Warships — Starter Pack: Ishizuchi",
    "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/844890/header.jpg",
    "start": null,
    "end": null,
    "url": "https://store.steampowered.com/app/844890"
+  },
+  {
+   "store": "steam",
+   "status": "live",
+   "title": "Dying Light - Hellraid",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/1300710/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/1300710"
   },
   {
    "store": "steam",

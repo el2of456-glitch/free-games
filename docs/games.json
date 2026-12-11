@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-11T03:43:10.353791+00:00",
+ "updated": "2026-12-11T03:48:06.481785+00:00",
  "games": [
+  {
+   "store": "steam",
+   "status": "live",
+   "title": "Call of Juarez: Gunslinger",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/204450/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/204450"
+  },
+  {
+   "store": "steam",
+   "status": "live",
+   "title": "World of Warships — Starter Pack: Ishizuchi",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/844890/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/844890"
+  },
+  {
+   "store": "steam",
+   "status": "live",
+   "title": "Edge of Memories - Legacy Costume Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3896600/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/3896600"
+  },
   {
    "store": "epic",
    "status": "live",

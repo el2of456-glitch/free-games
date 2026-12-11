@@ -1,15 +1,17 @@
-"""Free games notifier: Epic Games Store + Steam -> ntfy push notifications."""
+"""FreeDrop backend: checks Epic Games Store + Steam, writes docs/games.json for the app,
+and sends ntfy notifications (optional)."""
 import json
 import os
 import sys
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
 COUNTRY = os.environ.get("COUNTRY", "EG")
 STATE_FILE = Path("seen.json")
+GAMES_FILE = Path("docs/games.json")
 TZ = ZoneInfo("Africa/Cairo")
 
 EPIC_URL = (
@@ -18,9 +20,11 @@ EPIC_URL = (
 )
 STEAM_URL = f"https://store.steampowered.com/api/featuredcategories?cc={COUNTRY.lower()}&l=english"
 
+IMAGE_PREFERENCE = ["OfferImageWide", "DieselStoreFrontWide", "Thumbnail", "OfferImageTall"]
+
 
 def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 free-games-notifier"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 freedrop"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -38,13 +42,21 @@ def epic_page_link(el):
     return "https://store.epicgames.com/en-US/free-games"
 
 
+def epic_image(el):
+    images = {i.get("type"): i.get("url") for i in el.get("keyImages") or []}
+    for kind in IMAGE_PREFERENCE:
+        if images.get(kind):
+            return images[kind]
+    return next(iter(images.values()), None)
+
+
 def is_free_offer(offer):
     ds = offer.get("discountSetting", {})
     return ds.get("discountPercentage") == 0
 
 
 def parse_epic(data):
-    """Return (live, upcoming) lists of dicts with key/title/start/end/url."""
+    """Return (live, upcoming) lists of dicts."""
     live, upcoming = [], []
     elements = data["data"]["Catalog"]["searchStore"]["elements"]
     for el in elements:
@@ -55,7 +67,10 @@ def parse_epic(data):
                     live.append(
                         {
                             "key": f"epic-live:{el['id']}:{o['endDate']}",
+                            "store": "epic",
+                            "status": "live",
                             "title": el["title"],
+                            "image": epic_image(el),
                             "start": o["startDate"],
                             "end": o["endDate"],
                             "url": epic_page_link(el),
@@ -67,7 +82,10 @@ def parse_epic(data):
                     upcoming.append(
                         {
                             "key": f"epic-up:{el['title']}:{o['startDate']}",
+                            "store": "epic",
+                            "status": "upcoming",
                             "title": el["title"],
+                            "image": epic_image(el),
                             "start": o["startDate"],
                             "end": o["endDate"],
                             "url": epic_page_link(el),
@@ -86,8 +104,13 @@ def parse_steam(data):
             found.append(
                 {
                     "key": f"steam:{app_id}:{exp}",
+                    "store": "steam",
+                    "status": "live",
                     "title": item["name"],
-                    "end": datetime.fromtimestamp(exp, tz=TZ).isoformat() if exp else None,
+                    "image": item.get("header_image")
+                    or f"https://cdn.cloudflare.steamstatic.com/steam/apps/{app_id}/header.jpg",
+                    "start": None,
+                    "end": datetime.fromtimestamp(exp, tz=timezone.utc).isoformat() if exp else None,
                     "url": f"https://store.steampowered.com/app/{app_id}",
                 }
             )
@@ -113,39 +136,51 @@ def load_state():
     return set()
 
 
+def load_previous_games():
+    if GAMES_FILE.exists():
+        try:
+            return json.loads(GAMES_FILE.read_text()).get("games", [])
+        except Exception:
+            return []
+    return []
+
+
+def save_games(games):
+    GAMES_FILE.parent.mkdir(parents=True, exist_ok=True)
+    clean = [{k: v for k, v in g.items() if k != "key"} for g in games]
+    order = {"live": 0, "upcoming": 1}
+    clean.sort(key=lambda g: (order.get(g["status"], 2), g.get("start") or g.get("end") or ""))
+    payload = {"updated": datetime.now(timezone.utc).isoformat(), "games": clean}
+    GAMES_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=1))
+
+
 def main():
     seen = load_state()
     first_run = not STATE_FILE.exists()
     new_seen = set(seen)
     alerts = []
+    previous = load_previous_games()
+    by_store = {
+        "epic": [g for g in previous if g.get("store") == "epic"],
+        "steam": [g for g in previous if g.get("store") == "steam"],
+    }
 
     try:
         live, upcoming = parse_epic(fetch_json(EPIC_URL))
+        by_store["epic"] = live + upcoming
         for g in live:
             if g["key"] not in seen:
-                alerts.append(
-                    (
-                        "Epic: FREE now",
-                        f"{g['title']}\nFree until {fmt_date(g['end'])}",
-                        g["url"],
-                        g["key"],
-                    )
-                )
+                alerts.append(("Epic: FREE now", f"{g['title']}\nFree until {fmt_date(g['end'])}", g["url"], g["key"]))
         for g in upcoming:
             if g["key"] not in seen:
-                alerts.append(
-                    (
-                        "Epic: coming soon",
-                        f"{g['title']}\nFree from {fmt_date(g['start'])}",
-                        g["url"],
-                        g["key"],
-                    )
-                )
-    except Exception as e:  # keep going so Steam still runs
+                alerts.append(("Epic: coming soon", f"{g['title']}\nFree from {fmt_date(g['start'])}", g["url"], g["key"]))
+    except Exception as e:  # keep going so Steam still runs; keep old Epic data
         print("Epic check failed:", e, file=sys.stderr)
 
     try:
-        for g in parse_steam(fetch_json(STEAM_URL)):
+        steam = parse_steam(fetch_json(STEAM_URL))
+        by_store["steam"] = steam
+        for g in steam:
             if g["key"] not in seen:
                 until = f"\nUntil {fmt_date(g['end'])}" if g["end"] else ""
                 alerts.append(("Steam: FREE now", f"{g['title']}{until}", g["url"], g["key"]))
@@ -153,13 +188,13 @@ def main():
         print("Steam check failed:", e, file=sys.stderr)
 
     for title, msg, url, key in alerts:
-        # On the very first run, record everything but only notify so you see it works.
         notify(title, msg, url)
         new_seen.add(key)
 
     if first_run and not alerts:
-        notify("Free games notifier", "Setup works. You'll get alerts here.", "https://ntfy.sh/")
+        notify("FreeDrop", "Setup works. You'll get alerts here.", "https://ntfy.sh/")
 
+    save_games(by_store["epic"] + by_store["steam"])
     STATE_FILE.write_text(json.dumps(sorted(new_seen), indent=1))
     print(f"Done. {len(alerts)} new alert(s).")
 

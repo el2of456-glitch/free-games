@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FreeDrop</title>
+<meta name="theme-color" content="#0e1116">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #0e1116; --card: #171c24; --text: #e8ecf1; --muted: #8b96a5;
+    --accent: #3ddc97; --soon: #ffb454; --line: #232a35;
+    --epic: #ffffff; --steam: #66c0f4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, "Segoe UI", Tahoma, sans-serif; line-height: 1.5; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(14,17,22,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    padding: 14px 16px 10px; padding-top: max(14px, env(safe-area-inset-top)); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    max-width: 960px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .3px; }
+  h1 span { color: var(--accent); }
+  .refresh { background: var(--card); color: var(--text); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .refresh:disabled { opacity: .5; }
+  .tabs { display: flex; gap: 8px; max-width: 960px; margin: 10px auto 0; }
+  .tab { flex: 1; background: transparent; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 10px; font: inherit; font-size: 14px; cursor: pointer; }
+  .tab.on { background: var(--accent); color: #07140e; border-color: var(--accent); font-weight: 600; }
+  main { max-width: 960px; margin: 0 auto; padding: 16px; }
+  .meta { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  h2 { font-size: 16px; margin: 22px 0 10px; color: var(--muted); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  a.card { display: block; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none;
+    transition: transform .15s, border-color .15s; }
+  a.card:hover { transform: translateY(-2px); border-color: #34404f; }
+  .img { aspect-ratio: 16 / 9; background: #0b0e13 center / cover no-repeat; position: relative; }
+  .badge { position: absolute; top: 10px; inset-inline-start: 10px; padding: 3px 9px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; background: rgba(0,0,0,.65); }
+  .badge.epic { color: var(--epic); } .badge.steam { color: var(--steam); }
+  .body { padding: 12px 14px 14px; }
+  .title { font-weight: 700; font-size: 16px; margin: 0 0 6px; direction: ltr; text-align: start; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+  .chip.live { background: rgba(61,220,151,.15); color: var(--accent); }
+  .chip.upcoming { background: rgba(255,180,84,.15); color: var(--soon); }
+  .when { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .empty, .error { text-align: center; color: var(--muted); padding: 50px 10px; }
+  .error { color: #ff8a8a; }
+  .skeleton { height: 230px; border-radius: 14px; background: linear-gradient(90deg,#141922,#1b222c,#141922);
+    background-size: 200% 100%; animation: sh 1.2s infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Free<span>Drop</span></h1>
+    <button class="refresh" id="refresh">تحديث</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-f="all">الكل</button>
+    <button class="tab" data-f="epic">Epic</button>
+    <button class="tab" data-f="steam">Steam</button>
+  </div>
+</header>
+<main>
+  <p class="meta" id="meta"></p>
+  <div id="content"><div class="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let data = null, filter = "all";
+
+const fmt = new Intl.DateTimeFormat("ar-EG", {
+  weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit"
+});
+const fmtShort = new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function timeLeft(iso) {
+  const ms = new Date(iso) - Date.now();
+  if (ms <= 0) return "";
+  const h = Math.floor(ms / 36e5), d = Math.floor(h / 24);
+  if (d >= 1) return `باقي ${d} يوم`;
+  if (h >= 1) return `باقي ${h} ساعة`;
+  return `باقي ${Math.max(1, Math.floor(ms / 6e4))} دقيقة`;
+}
+
+function cardHtml(g) {
+  const live = g.status === "live";
+  const img = g.image ? `style="background-image:url('${esc(g.image)}')"` : "";
+  let when = "";
+  if (live && g.end) when = `مجانية حتى ${fmtShort.format(new Date(g.end))} · ${timeLeft(g.end)}`;
+  else if (live) when = "مجانية الآن";
+  else if (g.start) when = `تنزل ${fmt.format(new Date(g.start))}`;
+  return `<a class="card" href="${esc(g.url)}" target="_blank" rel="noopener">
+    <div class="img" ${img}><span class="badge ${g.store}">${g.store === "epic" ? "Epic" : "Steam"}</span></div>
+    <div class="body">
+      <p class="title">${esc(g.title)}</p>
+      <span class="chip ${g.status}">${live ? "مجانية الآن" : "قريبًا"}</span>
+      <div class="when">${when}</div>
+    </div></a>`;
+}
+
+function render() {
+  const el = $("#content");
+  if (!data) return;
+  const list = data.games.filter((g) => (g.status === "live" ? (!g.end || new Date(g.end) > Date.now()) : true))
+    .filter((g) => filter === "all" || g.store === filter);
+  const live = list.filter((g) => g.status === "live");
+  const soon = list.filter((g) => g.status === "upcoming");
+  if (!list.length) {
+    el.innerHTML = `<div class="empty">مفيش ألعاب مجانية ظاهرة دلوقتي. هتظهر هنا أول ما تنزل.</div>`;
+    return;
+  }
+  let html = "";
+  if (live.length) html += `<h2>مجانية دلوقتي</h2><div class="grid">${live.map(cardHtml).join("")}</div>`;
+  if (soon.length) html += `<h2>جاية قريب</h2><div class="grid">${soon.map(cardHtml).join("")}</div>`;
+  el.innerHTML = html;
+}
+
+async function load() {
+  const btn = $("#refresh");
+  btn.disabled = true;
+  try {
+    const res = await fetch("games.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+    $("#meta").textContent = data.updated ? "آخر فحص: " + fmt.format(new Date(data.updated)) : "";
+    render();
+  } catch (e) {
+    $("#content").innerHTML = `<div class="error">مقدرتش أحمّل القايمة. اتأكد من النت وجرّب تاني.</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+$("#refresh").addEventListener("click", load);
+$("#tabs").addEventListener("click", (e) => {
+  const t = e.target.closest(".tab");
+  if (!t) return;
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
+  filter = t.dataset.f;
+  render();
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+load();
+</script>
+</body>
+</html>

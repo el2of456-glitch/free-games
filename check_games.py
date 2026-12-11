@@ -2,7 +2,9 @@
 and sends ntfy notifications (optional)."""
 import json
 import os
+import re
 import sys
+from html import unescape as html_unescape
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,6 +21,10 @@ EPIC_URL = (
     f"?locale=en-US&country={COUNTRY}&allowCountries={COUNTRY}"
 )
 STEAM_URL = f"https://store.steampowered.com/api/featuredcategories?cc={COUNTRY.lower()}&l=english"
+STEAM_SEARCH_URL = (
+    "https://store.steampowered.com/search/results/?query&start=0&count=100"
+    f"&specials=1&maxprice=free&infinite=1&cc={COUNTRY.lower()}&l=english"
+)
 
 IMAGE_PREFERENCE = ["OfferImageWide", "DieselStoreFrontWide", "Thumbnail", "OfferImageTall"]
 
@@ -117,6 +123,36 @@ def parse_steam(data):
     return found
 
 
+def parse_steam_search(data):
+    """Games on sale at 100% off, from Steam's search endpoint (results_html)."""
+    html = data.get("results_html") or ""
+    found = []
+    for row in re.split(r"(?=<a [^>]*data-ds-appid=)", html):
+        m_id = re.search(r'data-ds-appid="(\d+)"', row)
+        if not m_id:
+            continue
+        m_pct = re.search(r'discount_pct">\s*-?(\d+)%', row)
+        if not m_pct or int(m_pct.group(1)) != 100:
+            continue
+        m_name = re.search(r'<span class="title">(.*?)</span>', row, re.S)
+        if not m_name:
+            continue
+        app_id = m_id.group(1)
+        found.append(
+            {
+                "key": f"steam:{app_id}",
+                "store": "steam",
+                "status": "live",
+                "title": html_unescape(m_name.group(1).strip()),
+                "image": f"https://cdn.cloudflare.steamstatic.com/steam/apps/{app_id}/header.jpg",
+                "start": None,
+                "end": None,
+                "url": f"https://store.steampowered.com/app/{app_id}",
+            }
+        )
+    return found
+
+
 def notify(title, message, url, tags="video_game"):
     if not NTFY_TOPIC:
         print(f"[dry-run] {title} | {message} | {url}")
@@ -167,6 +203,7 @@ def main():
 
     try:
         live, upcoming = parse_epic(fetch_json(EPIC_URL))
+        print(f"Epic: {len(live)} live, {len(upcoming)} upcoming")
         by_store["epic"] = live + upcoming
         for g in live:
             if g["key"] not in seen:
@@ -177,15 +214,26 @@ def main():
     except Exception as e:  # keep going so Steam still runs; keep old Epic data
         print("Epic check failed:", e, file=sys.stderr)
 
-    try:
-        steam = parse_steam(fetch_json(STEAM_URL))
-        by_store["steam"] = steam
-        for g in steam:
+    steam, steam_ok = {}, False
+    for name, url, parser in (
+        ("search", STEAM_SEARCH_URL, parse_steam_search),
+        ("featured", STEAM_URL, parse_steam),
+    ):
+        try:
+            found = parser(fetch_json(url))
+            print(f"Steam {name}: {len(found)} free game(s)")
+            steam_ok = True
+            for g in found:
+                app_id = g["url"].rstrip("/").split("/")[-1]
+                steam.setdefault(app_id, g)  # search result wins over featured
+        except Exception as e:
+            print(f"Steam {name} check failed:", e, file=sys.stderr)
+    if steam_ok:
+        by_store["steam"] = list(steam.values())
+        for g in by_store["steam"]:
             if g["key"] not in seen:
                 until = f"\nUntil {fmt_date(g['end'])}" if g["end"] else ""
                 alerts.append(("Steam: FREE now", f"{g['title']}{until}", g["url"], g["key"]))
-    except Exception as e:
-        print("Steam check failed:", e, file=sys.stderr)
 
     for title, msg, url, key in alerts:
         notify(title, msg, url)

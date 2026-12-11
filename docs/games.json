@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-11T16:23:46.496280+00:00",
+ "updated": "2026-12-11T19:00:15.854233+00:00",
  "games": [
-  {
-   "store": "steam",
-   "status": "live",
-   "title": "Call of Juarez: Gunslinger",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/204450/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/204450"
-  },
   {
    "store": "steam",
    "status": "live",

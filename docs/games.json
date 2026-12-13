@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-12T21:57:24.579385+00:00",
+ "updated": "2026-12-13T01:18:53.701057+00:00",
  "games": [
-  {
-   "store": "steam",
-   "status": "live",
-   "title": "Dying Light: The Beast - Action Hero Essentials",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4355450/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/4355450"
-  },
   {
    "store": "steam",
    "status": "live",
@@ -18,6 +9,15 @@
    "start": null,
    "end": null,
    "url": "https://store.steampowered.com/app/844890"
+  },
+  {
+   "store": "steam",
+   "status": "live",
+   "title": "Dying Light: The Beast - Action Hero Essentials",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4355450/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/4355450"
   },
   {
    "store": "steam",

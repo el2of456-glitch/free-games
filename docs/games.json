@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:30:15.625855+00:00",
+ "updated": "2026-12-17T18:28:35.470713+00:00",
  "games": [
   {
    "store": "steam",
@@ -11,17 +11,17 @@
    "url": "https://store.steampowered.com/app/844890"
   },
   {
-   "store": "epic",
+   "store": "steam",
    "status": "live",
-   "title": "Skull and Bones Deluxe Edition",
-   "image": "https://cdn1.epicgames.com/offer/0c05e0889c3e42a4be1d81077d6e653a/EGST_Edition_Thumbnail_1920X1080_1920x1080-2d37d0c820514baa97ee137291b9b4c9",
-   "start": "2026-12-10T16:00:00.000Z",
-   "end": "2026-12-17T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/skull-and-bones--deluxe-edition"
+   "title": "The Holiday Express",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/222621"
   },
   {
    "store": "epic",
-   "status": "upcoming",
+   "status": "live",
    "title": "My Time at Sandrock",
    "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
    "start": "2026-12-17T16:00:00.000Z",

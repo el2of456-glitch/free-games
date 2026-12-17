@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:32:48.221046+00:00",
+ "updated": "2026-12-17T15:30:15.625855+00:00",
  "games": [
   {
    "store": "steam",
@@ -22,10 +22,19 @@
   {
    "store": "epic",
    "status": "upcoming",
-   "title": "Mystery Game 2 - Holiday Sale 2026",
-   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "title": "My Time at Sandrock",
+   "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
    "start": "2026-12-17T16:00:00.000Z",
    "end": "2026-12-18T16:00:00.000Z",
+   "url": "https://store.epicgames.com/en-US/p/my-time-at-sandrock"
+  },
+  {
+   "store": "epic",
+   "status": "upcoming",
+   "title": "Mystery Game 3 - Holiday Sale 2026",
+   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "start": "2026-12-18T16:00:00.000Z",
+   "end": "2026-12-19T16:00:00.000Z",
    "url": "https://store.epicgames.com/en-US/free-games"
   }
  ]

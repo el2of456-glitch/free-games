@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T06:38:27.113687+00:00",
+ "updated": "2026-12-17T09:36:57.781506+00:00",
  "games": [
   {
    "store": "steam",
@@ -9,15 +9,6 @@
    "start": null,
    "end": null,
    "url": "https://store.steampowered.com/app/844890"
-  },
-  {
-   "store": "steam",
-   "status": "live",
-   "title": "Edge of Memories - Legacy Costume Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3896600/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/3896600"
   },
   {
    "store": "epic",

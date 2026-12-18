@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:29:32.095788+00:00",
+ "updated": "2026-12-18T18:30:46.542239+00:00",
  "games": [
   {
    "store": "steam",
@@ -13,20 +13,29 @@
   {
    "store": "steam",
    "status": "live",
+   "title": "Vampire Party",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5711280/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/5711280"
+  },
+  {
+   "store": "steam",
+   "status": "live",
+   "title": "HITMAN WOA - The Undying Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/2828470/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/2828470"
+  },
+  {
+   "store": "steam",
+   "status": "live",
    "title": "World of Warships — Starter Pack: Ishizuchi",
    "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/844890/header.jpg",
    "start": null,
    "end": null,
    "url": "https://store.steampowered.com/app/844890"
-  },
-  {
-   "store": "steam",
-   "status": "live",
-   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/4680240"
   },
   {
    "store": "steam",
@@ -38,17 +47,17 @@
    "url": "https://store.steampowered.com/app/222621"
   },
   {
-   "store": "epic",
+   "store": "steam",
    "status": "live",
-   "title": "My Time at Sandrock",
-   "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
-   "start": "2026-12-17T16:00:00.000Z",
-   "end": "2026-12-18T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/my-time-at-sandrock"
+   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/4680240"
   },
   {
    "store": "epic",
-   "status": "upcoming",
+   "status": "live",
    "title": "PlateUp!",
    "image": "https://cdn1.epicgames.com/spt-assets/c77b556bacac4a69b76989c30e1731a7/plateup-komv5.png",
    "start": "2026-12-18T16:00:00.000Z",

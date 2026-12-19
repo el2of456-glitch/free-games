@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:29:22.891279+00:00",
+ "updated": "2026-12-19T15:22:57.965162+00:00",
  "games": [
   {
    "store": "steam",
@@ -67,10 +67,19 @@
   {
    "store": "epic",
    "status": "upcoming",
-   "title": "Mystery Game 4 - Holiday Sale 2026",
-   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "title": "1000xRESIST",
+   "image": "https://cdn1.epicgames.com/spt-assets/5c9efe4c33014823b7975b59edc59d5d/1000xresist-1igwe.jpg",
    "start": "2026-12-19T16:00:00.000Z",
    "end": "2026-12-20T16:00:00.000Z",
+   "url": "https://store.epicgames.com/en-US/p/1000xresist-fd0537"
+  },
+  {
+   "store": "epic",
+   "status": "upcoming",
+   "title": "Mystery Game 5 - Holiday Sale 2026",
+   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "start": "2026-12-20T16:00:00.000Z",
+   "end": "2026-12-21T16:00:00.000Z",
    "url": "https://store.epicgames.com/en-US/free-games"
   }
  ]

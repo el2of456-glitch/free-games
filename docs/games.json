@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:27:24.632572+00:00",
+ "updated": "2026-12-20T18:37:17.926374+00:00",
  "games": [
   {
    "store": "steam",
@@ -9,15 +9,6 @@
    "start": null,
    "end": null,
    "url": "https://store.steampowered.com/app/24010"
-  },
-  {
-   "store": "steam",
-   "status": "live",
-   "title": "Vampire Party",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5711280/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/5711280"
   },
   {
    "store": "steam",
@@ -49,15 +40,6 @@
   {
    "store": "epic",
    "status": "live",
-   "title": "1000xRESIST",
-   "image": "https://cdn1.epicgames.com/spt-assets/5c9efe4c33014823b7975b59edc59d5d/1000xresist-1igwe.jpg",
-   "start": "2026-12-19T16:00:00.000Z",
-   "end": "2026-12-20T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/1000xresist-fd0537"
-  },
-  {
-   "store": "epic",
-   "status": "upcoming",
    "title": "Graveyard Keeper",
    "image": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
    "start": "2026-12-20T16:00:00.000Z",

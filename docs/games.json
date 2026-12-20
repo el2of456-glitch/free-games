@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:31:29.514305+00:00",
+ "updated": "2026-12-20T15:27:24.632572+00:00",
  "games": [
   {
    "store": "steam",
@@ -58,10 +58,19 @@
   {
    "store": "epic",
    "status": "upcoming",
-   "title": "Mystery Game 5 - Holiday Sale 2026",
-   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "title": "Graveyard Keeper",
+   "image": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
    "start": "2026-12-20T16:00:00.000Z",
    "end": "2026-12-21T16:00:00.000Z",
+   "url": "https://store.epicgames.com/en-US/p/graveyard-keeper-fa5116"
+  },
+  {
+   "store": "epic",
+   "status": "upcoming",
+   "title": "Mystery Game 6 - Holiday Sale 2026",
+   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "start": "2026-12-21T16:00:00.000Z",
+   "end": "2026-12-22T16:00:00.000Z",
    "url": "https://store.epicgames.com/en-US/free-games"
   }
  ]

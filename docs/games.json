@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T15:38:38.568952+00:00",
+ "updated": "2026-12-21T18:32:04.377102+00:00",
  "games": [
   {
    "store": "steam",
@@ -31,6 +31,15 @@
   {
    "store": "steam",
    "status": "live",
+   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/5557680"
+  },
+  {
+   "store": "steam",
+   "status": "live",
    "title": "The Holiday Express",
    "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
    "start": null,
@@ -40,15 +49,6 @@
   {
    "store": "epic",
    "status": "live",
-   "title": "Graveyard Keeper",
-   "image": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
-   "start": "2026-12-20T16:00:00.000Z",
-   "end": "2026-12-21T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/graveyard-keeper-fa5116"
-  },
-  {
-   "store": "epic",
-   "status": "upcoming",
    "title": "Demonic Mahjong",
    "image": "https://cdn1.epicgames.com/spt-assets/deab0f327953498eadab2da419bd91f6/demonic-mahjong-185x7.png",
    "start": "2026-12-21T16:00:00.000Z",

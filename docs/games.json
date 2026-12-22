@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T15:36:52.607736+00:00",
+ "updated": "2026-12-22T18:33:34.038996+00:00",
  "games": [
   {
    "store": "steam",
@@ -31,15 +31,6 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/5557680"
-  },
-  {
-   "store": "steam",
-   "status": "live",
    "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
    "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
    "start": null,
@@ -47,17 +38,17 @@
    "url": "https://store.steampowered.com/app/4680240"
   },
   {
-   "store": "epic",
+   "store": "steam",
    "status": "live",
-   "title": "Demonic Mahjong",
-   "image": "https://cdn1.epicgames.com/spt-assets/deab0f327953498eadab2da419bd91f6/demonic-mahjong-185x7.png",
-   "start": "2026-12-21T16:00:00.000Z",
-   "end": "2026-12-22T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/demonic-mahjong-b2778d"
+   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/5557680"
   },
   {
    "store": "epic",
-   "status": "upcoming",
+   "status": "live",
    "title": "Dungeon Clawler",
    "image": "https://cdn1.epicgames.com/spt-assets/501429a4254b439b9786564447bf28dc/dungeon-clawler-7sfc6.png",
    "start": "2026-12-22T16:00:00.000Z",

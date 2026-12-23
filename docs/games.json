@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:38:05.976906+00:00",
+ "updated": "2026-12-23T18:34:54.416364+00:00",
  "games": [
   {
    "store": "steam",
@@ -22,11 +22,11 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
+   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/4680240"
+   "url": "https://store.steampowered.com/app/5557680"
   },
   {
    "store": "steam",
@@ -40,24 +40,15 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
+   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/5557680"
+   "url": "https://store.steampowered.com/app/4680240"
   },
   {
    "store": "epic",
    "status": "live",
-   "title": "Dungeon Clawler",
-   "image": "https://cdn1.epicgames.com/spt-assets/501429a4254b439b9786564447bf28dc/dungeon-clawler-7sfc6.png",
-   "start": "2026-12-22T16:00:00.000Z",
-   "end": "2026-12-23T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/dungeon-clawler-e9f16f"
-  },
-  {
-   "store": "epic",
-   "status": "upcoming",
    "title": "Fortune Seller",
    "image": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
    "start": "2026-12-23T16:00:00.000Z",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:39:58.603963+00:00",
+ "updated": "2026-12-23T15:38:05.976906+00:00",
  "games": [
   {
    "store": "steam",
@@ -22,11 +22,11 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
+   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/5557680"
+   "url": "https://store.steampowered.com/app/4680240"
   },
   {
    "store": "steam",
@@ -40,11 +40,11 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
+   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/4680240"
+   "url": "https://store.steampowered.com/app/5557680"
   },
   {
    "store": "epic",
@@ -58,10 +58,19 @@
   {
    "store": "epic",
    "status": "upcoming",
-   "title": "Mystery Game 8 - Holiday Sale 2026",
-   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "title": "Fortune Seller",
+   "image": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
    "start": "2026-12-23T16:00:00.000Z",
    "end": "2026-12-24T16:00:00.000Z",
+   "url": "https://store.epicgames.com/en-US/p/fortune-seller-218103"
+  },
+  {
+   "store": "epic",
+   "status": "upcoming",
+   "title": "Mystery Game 9 - Holiday Sale 2026",
+   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "start": "2026-12-24T16:00:00.000Z",
+   "end": "2026-12-25T16:00:00.000Z",
    "url": "https://store.epicgames.com/en-US/free-games"
   }
  ]

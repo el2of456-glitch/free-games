@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:37:16.279105+00:00",
+ "updated": "2026-12-24T18:29:48.018603+00:00",
  "games": [
   {
    "store": "steam",
@@ -22,20 +22,20 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/5557680"
-  },
-  {
-   "store": "steam",
-   "status": "live",
    "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
    "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
    "start": null,
    "end": null,
    "url": "https://store.steampowered.com/app/4680240"
+  },
+  {
+   "store": "steam",
+   "status": "live",
+   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/5557680"
   },
   {
    "store": "steam",
@@ -49,15 +49,6 @@
   {
    "store": "epic",
    "status": "live",
-   "title": "Fortune Seller",
-   "image": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
-   "start": "2026-12-23T16:00:00.000Z",
-   "end": "2026-12-24T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/fortune-seller-218103"
-  },
-  {
-   "store": "epic",
-   "status": "upcoming",
    "title": "Sea of Stars: Sunset Edition",
    "image": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
    "start": "2026-12-24T16:00:00.000Z",

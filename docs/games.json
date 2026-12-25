@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T12:32:35.557630+00:00",
+ "updated": "2026-12-25T15:31:50.063843+00:00",
  "games": [
   {
    "store": "steam",
@@ -22,11 +22,11 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
+   "title": "The Holiday Express",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/4680240"
+   "url": "https://store.steampowered.com/app/222621"
   },
   {
    "store": "steam",
@@ -40,11 +40,11 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "The Holiday Express",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
+   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/222621"
+   "url": "https://store.steampowered.com/app/4680240"
   },
   {
    "store": "epic",
@@ -58,10 +58,19 @@
   {
    "store": "epic",
    "status": "upcoming",
-   "title": "Mystery Game 10 - Holiday Sale 2026",
-   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "title": "DEATHLOOP",
+   "image": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
    "start": "2026-12-25T16:00:00.000Z",
    "end": "2026-12-26T16:00:00.000Z",
+   "url": "https://store.epicgames.com/en-US/p/deathloop"
+  },
+  {
+   "store": "epic",
+   "status": "upcoming",
+   "title": "Mystery Game 11 - Holiday Sale 2026",
+   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "start": "2026-12-26T16:00:00.000Z",
+   "end": "2026-12-27T16:00:00.000Z",
    "url": "https://store.epicgames.com/en-US/free-games"
   }
  ]

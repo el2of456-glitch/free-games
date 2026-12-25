@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:31:50.063843+00:00",
+ "updated": "2026-12-25T18:30:52.687336+00:00",
  "games": [
   {
    "store": "steam",
@@ -9,24 +9,6 @@
    "start": null,
    "end": null,
    "url": "https://store.steampowered.com/app/24010"
-  },
-  {
-   "store": "steam",
-   "status": "live",
-   "title": "World of Warships — Starter Pack: Ishizuchi",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/844890/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/844890"
-  },
-  {
-   "store": "steam",
-   "status": "live",
-   "title": "The Holiday Express",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/222621"
   },
   {
    "store": "steam",
@@ -47,17 +29,17 @@
    "url": "https://store.steampowered.com/app/4680240"
   },
   {
-   "store": "epic",
+   "store": "steam",
    "status": "live",
-   "title": "Sea of Stars: Sunset Edition",
-   "image": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
-   "start": "2026-12-24T16:00:00.000Z",
-   "end": "2026-12-25T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/sea-of-stars-sunset-edition-c9cf97"
+   "title": "The Holiday Express",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/222621"
   },
   {
    "store": "epic",
-   "status": "upcoming",
+   "status": "live",
    "title": "DEATHLOOP",
    "image": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
    "start": "2026-12-25T16:00:00.000Z",

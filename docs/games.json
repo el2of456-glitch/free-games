@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:25:35.122500+00:00",
+ "updated": "2026-12-26T00:33:26.232506+00:00",
  "games": [
   {
    "store": "steam",
@@ -13,11 +13,11 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
+   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/5557680"
+   "url": "https://store.steampowered.com/app/4680240"
   },
   {
    "store": "steam",
@@ -31,11 +31,11 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
+   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/4680240"
+   "url": "https://store.steampowered.com/app/5557680"
   },
   {
    "store": "epic",

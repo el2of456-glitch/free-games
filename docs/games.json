@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:33:26.232506+00:00",
+ "updated": "2026-12-26T03:33:10.049596+00:00",
  "games": [
   {
    "store": "steam",
@@ -22,20 +22,20 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "The Holiday Express",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/222621"
-  },
-  {
-   "store": "steam",
-   "status": "live",
    "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
    "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
    "start": null,
    "end": null,
    "url": "https://store.steampowered.com/app/5557680"
+  },
+  {
+   "store": "steam",
+   "status": "live",
+   "title": "The Holiday Express",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
+   "start": null,
+   "end": null,
+   "url": "https://store.steampowered.com/app/222621"
   },
   {
    "store": "epic",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:23:23.362800+00:00",
+ "updated": "2026-12-26T18:26:04.087477+00:00",
  "games": [
   {
    "store": "steam",
@@ -40,20 +40,20 @@
   {
    "store": "epic",
    "status": "live",
-   "title": "DEATHLOOP",
-   "image": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
-   "start": "2026-12-25T16:00:00.000Z",
-   "end": "2026-12-26T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/deathloop"
-  },
-  {
-   "store": "epic",
-   "status": "upcoming",
    "title": "UNBEATABLE",
    "image": "https://cdn1.epicgames.com/spt-assets/d87816d1c9bf4a348d604fe9e0eadf4e/unbeatable-1cwd2.jpg",
    "start": "2026-12-26T16:00:00.000Z",
    "end": "2026-12-27T16:00:00.000Z",
    "url": "https://store.epicgames.com/en-US/p/unbeatable-e0ea49"
+  },
+  {
+   "store": "epic",
+   "status": "upcoming",
+   "title": "Mystery Game 12 - Holiday Sale 2026",
+   "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "start": "2026-12-27T16:00:00.000Z",
+   "end": "2026-12-28T16:00:00.000Z",
+   "url": "https://store.epicgames.com/en-US/free-games"
   }
  ]
 }

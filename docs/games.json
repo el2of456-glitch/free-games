@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T15:38:55.003014+00:00",
+ "updated": "2026-12-28T18:35:15.719381+00:00",
  "games": [
   {
    "store": "steam",
@@ -13,15 +13,6 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "The Holiday Express",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
-   "start": null,
-   "end": null,
-   "url": "https://store.steampowered.com/app/222621"
-  },
-  {
-   "store": "steam",
-   "status": "live",
    "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
    "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4680240/header.jpg",
    "start": null,
@@ -31,24 +22,15 @@
   {
    "store": "steam",
    "status": "live",
-   "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
-   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5557680/header.jpg",
+   "title": "The Holiday Express",
+   "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/222621/header.jpg",
    "start": null,
    "end": null,
-   "url": "https://store.steampowered.com/app/5557680"
+   "url": "https://store.steampowered.com/app/222621"
   },
   {
    "store": "epic",
    "status": "live",
-   "title": "Monument Valley 3",
-   "image": "https://cdn1.epicgames.com/spt-assets/4b555b48044646f78cb7a98425cc083e/monument-valley-3-128ta.png",
-   "start": "2026-12-27T16:00:00.000Z",
-   "end": "2026-12-28T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/monument-valley-3-e8f642"
-  },
-  {
-   "store": "epic",
-   "status": "upcoming",
    "title": "Alien: Isolation",
    "image": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
    "start": "2026-12-28T16:00:00.000Z",

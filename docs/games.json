@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:38:16.218419+00:00",
+ "updated": "2026-12-31T18:33:51.271570+00:00",
  "games": [
   {
    "store": "steam",
@@ -31,15 +31,6 @@
   {
    "store": "epic",
    "status": "live",
-   "title": "Another Crab's Treasure",
-   "image": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
-   "start": "2026-12-30T16:00:00.000Z",
-   "end": "2026-12-31T16:00:00.000Z",
-   "url": "https://store.epicgames.com/en-US/p/another-crabs-treasure-643c46"
-  },
-  {
-   "store": "epic",
-   "status": "upcoming",
    "title": "PAYDAY 3",
    "image": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
    "start": "2026-12-31T16:00:00.000Z",
